@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Notes</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#8b5e3c" />
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
+
+    // --- YENİ FIREBASE AYARLARI BURAYA EKLENDİ ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyDb7YiFPU0NG-zKhXGhJXvJ-o9HCZpz75s",
+      authDomain: "mynotes-4d234.firebaseapp.com",
+      projectId: "mynotes-4d234",
+      storageBucket: "mynotes-4d234.firebasestorage.app",
+      messagingSenderId: "820218965322",
+      appId: "1:820218965322:web:6e21b4ef81cb98dd7f65b3"
+    };
+
+    // --- Init ---
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    // Make available to script.js
+    window.firebaseAuth = auth;
+    window.firebaseDB   = db;
+
+    // Cache reference after DOM is ready
+    document.addEventListener("DOMContentLoaded", () => {
+      const userEmailSpan = document.getElementById("user-email");
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          // Not logged in -> go to login
+          window.location.href = "login.html";
+          return;
+        }
+        // Logged in
+        if (userEmailSpan) userEmailSpan.textContent = user.email || "(no email)";
+        if (typeof window.loadUserNotes === "function") {
+          window.loadUserNotes(user.uid);
+        }
+      });
+
+      // Optional: graceful sign out if someone binds it here
+      const logoutBtn = document.getElementById("logout");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", async () => {
+          try {
+            await signOut(auth);
+          } catch (e) {
+            alert(e.message || "Sign out failed");
+          }
+        });
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <noscript>
+    <p style="padding:12px;background:#ffe8e8;border:1px solid #ffbdbd;color:#333;">
+      JavaScript is required to use this application.
+    </p>
+  </noscript>
+
+  <main class="container" role="main">
+    <h1 aria-label="My To-Do Notes">📝 My Notes</h1>
+
+    <section class="user-info-card" aria-labelledby="user-info-heading">
+      <p id="user-info-heading" class="user-info-title">👤 Logged in:</p>
+      <p class="user-info-email" id="user-email">loading...</p>
+    </section>
+
+    <section aria-labelledby="create-task-heading">
+      <h2 id="create-task-heading" style="position:absolute;left:-9999px;">Create a new task</h2>
+      <div class="form">
+        <label for="taskTitle">Task Topic</label>
+        <input
+          type="text"
+          id="taskTitle"
+          placeholder="Enter task title"
+          maxlength="120"
+          autocomplete="off"
+          aria-label="Task title"
+          />
+
+        <label for="taskNote">Add Your Note</label>
+        <textarea
+          id="taskNote"
+          placeholder="Write your note..."
+          aria-label="Task note"
+        ></textarea>
+
+       <label for="dueDate">Due Date</label>
+        <input
+          type="date"
+          id="dueDate"
+          required
+        />
+
+        <button id="addTask" type="button" aria-label="Create Task">Create Task</button>
+      </div>
+    </section>
+
+    <nav class="filters" aria-label="Task filters">
+      <button class="filter-btn active" data-filter="all"        type="button" aria-pressed="true">All</button>
+      <button class="filter-btn"        data-filter="active"     type="button" aria-pressed="false">Active</button>
+      <button class="filter-btn"        data-filter="completed"  type="button" aria-pressed="false">Completed</button>
+    </nav>
+
+    <section aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading" style="position:absolute;left:-9999px;">Tasks</h2>
+      <div id="taskContainer" role="region" aria-live="polite"></div>
+    </section>
+
+    <button id="logout" type="button" style="margin-top:30px;">Logout</button>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

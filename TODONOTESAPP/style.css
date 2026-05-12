@@ -1,0 +1,358 @@
+body {
+  /* YENİ: Koyu mordan açık mora gradient */
+  background: linear-gradient(to bottom, #240046, #9d4edd);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  /* Fontu biraz daha modernleştirdim */
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+}
+
+.container {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px; /* Köşeleri biraz daha yumuşattım */
+  width: 100%;
+  max-width: 600px;
+  /* Gölgeyi mor temaya uygun hafif güçlendirdim */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  text-align: center;
+  /* YENİ: Koyu mor başlık */
+  color: #4a148c;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.form input,
+.form textarea,
+.form button {
+  font-size: 1rem;
+  padding: 12px; /* Tıklama alanını biraz ferahlattım */
+  border-radius: 8px;
+  border: 1px solid #d1c4e9; /* YENİ: Hafif mor kenarlık */
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form button {
+  /* YENİ: Ana mor buton */
+  background-color: #7b1fa2;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-weight: bold;
+}
+
+.form button:hover {
+  /* YENİ: Hover rengi (daha koyu mor) */
+  background-color: #4a148c;
+}
+
+.filters {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  /* YENİ: Pasif buton rengi (çok açık mor) */
+  background-color: #f3e5f5;
+  border: 1px solid #e1bee7;
+  padding: 8px 12px;
+  margin: 0 5px;
+  cursor: pointer;
+  border-radius: 20px; /* Daha yuvarlak butonlar */
+  color: #7b1fa2;
+  transition: 0.3s;
+}
+/* Form etiketlerini (Label) özelleştirme */
+.form label {
+  font-weight: 700;        /* Kalın yazı (Baskın) */
+  font-size: 1.1rem;       /* Yazı boyutu biraz büyüdü */
+  color: #4a148c;          /* Başlıklarla uyumlu koyu mor renk */
+  margin-bottom: 8px;      /* Altındaki kutucukla mesafe */
+  display: block;          /* Kendi satırına yerleşsin */
+  font-family: 'Segoe UI', sans-serif; /* Modern yazı tipi */
+  letter-spacing: 0.5px;   /* Harf aralığı biraz açıldı */
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  /* YENİ: Aktif buton rengi */
+  background-color: #7b1fa2;
+  color: white;
+  border-color: #7b1fa2;
+}
+
+.task-card {
+  /* YENİ: Kart arka planı beyaz (okunaklılık için) */
+  background-color: #fff;
+  /* YENİ: Sol şerit mor */
+  border-left: 5px solid #7b1fa2;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.task-card h3 {
+  margin-top: 0;
+  /* YENİ: Başlık rengi mor */
+  color: #4a148c;
+}
+
+.task-card p {
+  margin: 0.5rem 0;
+  color: #444;
+}
+
+.task-card small {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #888;
+}
+
+.task-card button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.task-card button.edit {
+  /* YENİ: Edit butonu lavanta rengi */
+  background-color: #9575cd;
+  color: white;
+}
+
+.task-card button.delete {
+  /* YENİ: Delete butonu (kırmızı kalabilir ama biraz yumuşattım) */
+  background-color: #e57373;
+  color: white;
+}
+
+#user-email {
+  display: block;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #555;
+  text-align: left;
+}
+
+/* Çıkış butonu stilini de ekledim, eksik kalmasın */
+#logout {
+  background-color: transparent;
+  border: 1px solid #d32f2f;
+  color: #d32f2f;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+#logout:hover {
+  background-color: #d32f2f;
+  color: white;
+}
+
+/* KULLANICI BİLGİSİ (SADE GÖRÜNÜM) */
+.user-info-card {
+  margin: 1rem 0 2rem;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.user-info-title {
+  font-weight: bold;
+  margin: 0;
+  /* YENİ: Mor */
+  color: #4a148c;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.user-info-title i {
+  color: #7b1fa2;
+}
+
+.user-info-email {
+  margin-top: 0.5rem;
+  color: #333;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+/* Genel: kutu modeli ve mobil yazı büyütme sorunları */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+/* --- MOBİL UYUMLULUK KISMI (ORİJİNAL KODDAN KORUNDU) --- */
+/* Küçük ekranlarda daha rahat yerleşim (≤ 768px: tablet & telefon) */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+    align-items: flex-start; /* içeriği üste taşı */
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 1.25rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  h1 { font-size: 1.5rem; }
+
+  .form {
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+
+  /* iOS zoom'u engellemek için min 16px */
+  .form input,
+  .form textarea,
+  .form button {
+    font-size: 16px;
+    width: 100%;
+  }
+
+  .form textarea {
+    min-height: 90px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .filter-btn {
+    padding: 8px 10px;
+    margin: 0;
+    flex: 1 1 auto;       /* butonlar satıra sığmazsa alta geçsin */
+    min-width: 90px;
+    text-align: center;
+  }
+
+  .task-card {
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+  }
+
+  .task-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .task-card p,
+  .task-card small {
+    font-size: 0.95rem;
+  }
+
+  .task-card button {
+    padding: 8px 10px;
+    margin-right: 8px;
+    margin-bottom: 6px;  /* satır kayınca butonlar çakışmasın */
+    font-size: 0.95rem;
+  }
+
+  #user-email {
+    font-size: 0.95rem;
+  }
+}
+
+/* Çok küçük ekranlar (≤ 480px) için ince ayar */
+@media (max-width: 480px) {
+  body { padding: 0.75rem; }
+
+  .container {
+    padding: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  }
+
+  h1 { font-size: 1.25rem; }
+
+  .filter-btn { min-width: 0; }
+
+  .task-card button {
+    padding: 7px 9px;
+    font-size: 0.9rem;
+  }
+/* Tarih kutusu genel ayarı */
+#dueDate {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d1c4e9;
+  font-family: inherit;
+  
+  /* HİLE BURADA: Başlangıçta yazıyı görünmez yapıyoruz */
+  color: transparent; 
+  min-height: 45px; /* Yükseklik garantisi */
+}
+
+/* Kutu boşken (invalid) veya tarih seçilmemişken arkada BİZİM yazımız görünsün */
+#dueDate::before {
+  content: "dd.mm.yyyy"; /* İstediğin yazı buraya */
+  color: #888;           /* Yazı rengi gri */
+  position: absolute;
+  left: 14px;            /* Soldan boşluk */
+  top: 50%;
+  transform: translateY(-50%); /* Dikey ortalama */
+  pointer-events: none;  /* Tıklamayı engellemesin */
+  background: white;     /* Arkası beyaz olsun ki çakışmasın */
+  width: 80%;            /* Genişlik */
+}
+
+/* Kullanıcı kutuya TIKLAYINCA (focus) veya TARİH SEÇİNCE (valid) */
+#dueDate:focus,
+#dueDate:valid {
+  color: #333; /* Yazı rengi normale (siyah/koyu gri) dönsün */
+}
+
+/* Tıklandığında veya tarih doluyken arkadaki "dd.mm.yyyy" yazısını kaldır */
+#dueDate:focus::before,
+#dueDate:valid::before {
+  display: none;
+}
+
+/* Takvim İkonu Ayarları (Mor Renk) */
+#dueDate::-webkit-calendar-picker-indicator {
+  /* Yazı şeffaf olsa bile ikon görünür olsun */
+  position: absolute;
+  right: 12px;
+  filter: invert(18%) sepia(88%) saturate(3000%) hue-rotate(265deg) brightness(90%) contrast(90%);
+  cursor: pointer;
+}
+}
